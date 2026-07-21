@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nail Studio — мастер маникюра</title>
+  <meta name="description" content="Nail Studio: маникюр, педикюр и дизайн ногтей в современной тёмно-розовой эстетике.">
+  <meta property="og:title" content="Nail Studio — маникюр, педикюр и дизайн">
+  <meta property="og:description" content="Тёмно-розовая студия nail-сервиса: чистые инструменты, бережный уход, удобная запись.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #160a10;
+      --panel: #241019;
+      --panel-soft: #301521;
+      --text: #fff7fb;
+      --muted: #d9aebf;
+      --accent: #f05b93;
+      --accent-2: #ff9fbd;
+      --line: rgba(255, 255, 255, .13);
+      --shadow: 0 22px 60px rgba(0, 0, 0, .32);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(240, 91, 147, .22), transparent 28rem),
+        linear-gradient(145deg, #12070d 0%, #23101a 48%, #160a10 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(22, 10, 16, .82);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      margin: 0;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .phone {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 159, 189, .5);
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 70px 0 52px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, .92fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent-2);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: .8rem;
+      letter-spacing: .12em;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(2.35rem, 7vw, 5rem);
+      line-height: .98;
+      max-width: 820px;
+    }
+
+    .lead {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.12rem;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ff7cab);
+      color: #220712;
+      box-shadow: 0 16px 34px rgba(240, 91, 147, .28);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      color: #fff;
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .visual {
+      min-height: 420px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, .08), transparent 42%),
+        radial-gradient(circle at 35% 32%, rgba(255, 159, 189, .44), transparent 6rem),
+        linear-gradient(145deg, #361525, #16080f);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual::before,
+    .visual::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      transform: rotate(-18deg);
+      background: linear-gradient(180deg, #ffd3df, #f05b93 64%, #8a254b);
+      box-shadow: inset 0 8px 18px rgba(255, 255, 255, .26);
+    }
+
+    .visual::before {
+      width: 96px;
+      height: 280px;
+      left: 33%;
+      top: 72px;
+    }
+
+    .visual::after {
+      width: 76px;
+      height: 220px;
+      left: 55%;
+      top: 126px;
+      opacity: .88;
+    }
+
+    .shine {
+      position: absolute;
+      right: 28px;
+      bottom: 28px;
+      width: min(260px, 70%);
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(22, 10, 16, .72);
+      backdrop-filter: blur(12px);
+    }
+
+    .shine strong {
+      display: block;
+      font-size: 1.65rem;
+      line-height: 1.1;
+    }
+
+    section { padding: 62px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.08;
+    }
+
+    .section-note {
+      max-width: 440px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .045);
+      padding: 22px;
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .price h3 {
+      margin-bottom: 0;
+      font-size: 1.18rem;
+    }
+
+    .price span {
+      color: var(--accent-2);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .card p, .step p, .contact p { color: var(--muted); margin-bottom: 0; }
+
+    .about {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .portrait {
+      min-height: 360px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .08), transparent),
+        linear-gradient(135deg, #3c1727, #1b0b12);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .portrait-mark {
+      width: min(210px, 70%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffd8e3, #f05b93);
+      color: #29101a;
+      font-size: 3rem;
+      font-weight: 900;
+      box-shadow: 0 20px 60px rgba(240, 91, 147, .28);
+    }
+
+    .about-text {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .045);
+      padding: 28px;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .fact {
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--panel-soft);
+    }
+
+    .fact strong { display: block; font-size: 1.35rem; }
+    .fact span { color: var(--muted); font-size: .9rem; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step {
+      border-top: 2px solid var(--accent);
+      padding: 18px 16px;
+      background: rgba(255, 255, 255, .04);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .step strong {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #260713;
+      margin-bottom: 14px;
+    }
+
+    .contacts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .contact a {
+      display: block;
+      margin-top: 8px;
+      color: #fff;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      padding: 28px 0 42px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent-2);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 860px) {
+      .nav { flex-wrap: wrap; padding: 12px 0; }
+      .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 10px; font-size: .9rem; }
+      .hero, .about, .contacts { grid-template-columns: 1fr; }
+      .hero { padding-top: 42px; }
+      .visual { min-height: 330px; border-radius: 20px; }
+      .grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-head { display: block; }
+      .section-note { margin-top: 12px; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 24px, 1120px); }
+      .phone { width: 100%; }
+      .nav-links { overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; }
+      .actions .btn { width: 100%; }
+      section { padding: 44px 0; }
+      .grid, .steps, .facts { grid-template-columns: 1fr; }
+      .card, .about-text { padding: 18px; }
+      .visual::before { left: 24%; }
+      .visual::after { left: 54%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Основная навигация">
+      <p class="brand">Nail Studio</p>
+      <div class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#master">О мастере</a>
+        <a href="#booking">Запись</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+      <a class="phone" href="tel:+79001234567">+7 900 123-45-67</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Маникюр • педикюр • дизайн</p>
+        <h1 id="hero-title">Ухоженные ногти в тёмно-розовой эстетике</h1>
+        <p class="lead">Nail Studio — уютный кабинет мастера Алены: стерильные инструменты, аккуратная форма, стойкое покрытие и запись в удобное время.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#booking">Записаться</a>
+          <a class="btn btn-secondary" href="#services">Посмотреть цены</a>
+        </div>
+      </div>
+      <div class="visual" aria-label="Декоративная иллюстрация маникюра">
+        <div class="shine">
+          <strong>7–10 дней</strong>
+          <span>гарантия на покрытие при бережной носке</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="wrap" aria-labelledby="services-title">
+      <div class="section-head">
+        <h2 id="services-title">Услуги и цены</h2>
+        <p class="section-note">Стоимость прозрачная: мастер заранее согласует форму, покрытие и дизайн, чтобы итог был понятен до начала работы.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="price">
+            <h3>Маникюр</h3>
+            <span>от 1 800 ₽</span>
+          </div>
+          <p>Комбинированная обработка, выравнивание, однотонное покрытие гель-лаком и уход за кутикулой.</p>
+        </article>
+        <article class="card">
+          <div class="price">
+            <h3>Педикюр</h3>
+            <span>от 2 400 ₽</span>
+          </div>
+          <p>Аппаратная обработка стоп и пальчиков, аккуратное покрытие, увлажняющий финиш для кожи.</p>
+        </article>
+        <article class="card">
+          <div class="price">
+            <h3>Дизайн</h3>
+            <span>от 300 ₽</span>
+          </div>
+          <p>Френч, втирка, тонкие линии, акцентные ногти, стразы и минималистичные рисунки под ваш образ.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="master" class="wrap" aria-labelledby="master-title">
+      <div class="about">
+        <div class="portrait" aria-label="Фирменный знак Nail Studio">
+          <div class="portrait-mark">NS</div>
+        </div>
+        <div class="about-text">
+          <p class="eyebrow">О мастере</p>
+          <h2 id="master-title">Алена делает ногти, которые выглядят чисто и дорого без перегруза</h2>
+          <p>В работе — одноразовые расходники, стерилизация инструментов в сухожаре, качественные базы и бережное снятие без перепила. Перед покрытием мастер уточняет длину, форму, оттенок и привычки в носке, чтобы маникюр был удобным каждый день.</p>
+          <div class="facts">
+            <div class="fact">
+              <strong>5+</strong>
+              <span>лет практики</span>
+            </div>
+            <div class="fact">
+              <strong>90</strong>
+              <span>оттенков гель-лака</span>
+            </div>
+            <div class="fact">
+              <strong>1,5–2 ч</strong>
+              <span>среднее время визита</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="wrap" aria-labelledby="booking-title">
+      <div class="section-head">
+        <h2 id="booking-title">Как записаться</h2>
+        <p class="section-note">Запись занимает пару минут: напишите в мессенджер или позвоните, мастер предложит свободные окна и подскажет по дизайну.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <strong>1</strong>
+          <h3>Выберите услугу</h3>
+          <p>Маникюр, педикюр или комплекс с дизайном.</p>
+        </article>
+        <article class="step">
+          <strong>2</strong>
+          <h3>Напишите дату</h3>
+          <p>Укажите удобный день и примерное время визита.</p>
+        </article>
+        <article class="step">
+          <strong>3</strong>
+          <h3>Пришлите референс</h3>
+          <p>Если нужен дизайн, отправьте фото идеи или оттенка.</p>
+        </article>
+        <article class="step">
+          <strong>4</strong>
+          <h3>Подтвердите запись</h3>
+          <p>Мастер закрепит окно и пришлёт адрес кабинета.</p>
+        </article>
+      </div>
+      <div class="actions" style="margin-top: 24px;">
+        <a class="btn btn-primary" href="https://wa.me/79001234567">Написать в WhatsApp</a>
+        <a class="btn btn-secondary" href="https://t.me/nailstudio_msk">Открыть Telegram</a>
+      </div>
+    </section>
+
+    <section id="contacts" class="wrap" aria-labelledby="contacts-title">
+      <div class="section-head">
+        <h2 id="contacts-title">Контакты</h2>
+        <p class="section-note">Nail Studio принимает по предварительной записи. Вечерние окна лучше бронировать за несколько дней.</p>
+      </div>
+      <div class="contacts">
+        <article class="card contact">
+          <h3>Связь</h3>
+          <p>Телефон и мессенджеры для записи</p>
+          <a href="tel:+79001234567">+7 900 123-45-67</a>
+          <a href="mailto:nailstudio.msk@mail.ru">nailstudio.msk@mail.ru</a>
+        </article>
+        <article class="card contact">
+          <h3>Адрес и график</h3>
+          <p>Москва, ул. Розовая, 12, кабинет 4</p>
+          <a href="https://maps.google.com/?q=Москва,+ул.+Розовая,+12">Открыть карту</a>
+          <p style="margin-top: 10px;">Пн–Сб: 10:00–21:00, Вс: по договорённости</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Nail Studio. Маникюр, педикюр и дизайн ногтей.</div>
+  </footer>
+</body>
+</html>
